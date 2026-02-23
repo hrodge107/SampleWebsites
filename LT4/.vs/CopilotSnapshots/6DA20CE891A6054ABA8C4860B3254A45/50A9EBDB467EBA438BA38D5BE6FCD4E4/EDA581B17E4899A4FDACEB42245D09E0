@@ -1,0 +1,21 @@
+﻿function showForm(formType) {
+    document.getElementById('addContainer').style.display = 'none';
+    document.getElementById('deleteContainer').style.display = 'none';
+    document.getElementById('updateContainer').style.display = 'none';
+
+    var buttons = document.querySelectorAll('.toggle');
+    buttons.forEach(function (btn) {
+        btn.classList.remove('active');
+    });
+
+    if (formType === 'add') {
+        document.getElementById('addContainer').style.display = 'flex';
+        document.getElementById('btnShowAdd').classList.add('active');
+    } else if (formType === 'delete') {
+        document.getElementById('deleteContainer').style.display = 'flex';
+        document.getElementById('btnShowDelete').classList.add('active');
+    } else if (formType === 'update') {
+        document.getElementById('updateContainer').style.display = 'flex';
+        document.getElementById('btnShowUpdate').classList.add('active');
+    }
+}

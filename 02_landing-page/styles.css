@@ -1,0 +1,208 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+body {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+    padding: 0px;
+    margin: 0px;
+}
+
+header, footer {
+    display: flex;
+    padding: 12px;
+    flex: 1;
+}
+
+#page {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.page-1, header, footer {
+    background-color: rgb(27, 37, 65);
+}
+
+.page-2, .page-4 {
+    background-color: white;
+}
+
+.page-3 {
+    background-color: rgb(225, 225, 225);
+}
+
+footer {
+    justify-content: center;
+    align-items: center;
+    padding: 1em;
+}
+
+header, footer {
+    color: aliceblue;
+}
+
+/*  HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    justify-content: space-around;
+}
+
+header h3, header ul {
+    margin: 0px;
+    border: 0px;
+}
+
+header h3 {
+    font-size: x-large;
+}
+
+header ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2em;
+    list-style-type: none;
+}
+
+header a {
+    color: aliceblue;
+    text-decoration: none;
+}
+
+/* Page 1 */
+
+.page-1 {
+    gap: 1em;
+}
+
+.page-1 .info-box, .page-1 img {
+    display: flex;
+    justify-content: center; 
+    flex-direction: column;   
+    width: 300px;
+    color:aliceblue;
+}
+
+
+.page-1 .info-box h1 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.page-1 button {
+    color: aliceblue;
+    border-color: blue;
+    background-color: rgb(35, 160, 255);
+    font-weight: 500;
+    border-radius: 2%;
+    padding: 3px 5px 3px 5px;
+    align-self: flex-start;
+}
+
+.page-1 img {
+    height: auto;
+    border-radius: 3%;
+    border: 2px solid rgb(16, 24, 46);;
+}
+
+
+/*  PAGE_2  */
+
+.page-2 {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.page-2 .card-gallery {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1em;
+    min-width: 0px;
+}
+
+.page-2 .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 250px;
+    /* border: 2px solid black; */
+}
+
+.page-2 img {
+    height: auto;
+    width: 200px;
+    border-radius: 3%;
+    border: 2px solid rgb(27, 37, 65);
+}
+
+/* Page 3 */
+
+
+.page-3 h1 {
+    color: rgb(27, 37, 65);
+    font-style: italic;
+    font-weight: 300;
+    width: 30em;
+    line-height: 1.5;
+}
+
+.page-3 p {
+    display: flex;
+    justify-content: flex-end;
+    font-size: x-large;
+    font-weight: 700;
+}
+
+/* Page 4 */
+
+.page-4 {
+    margin: 5rem;
+}
+
+.page-4 h4 {
+    font-size: large;
+}
+
+.page-4 .info-box {
+    display: flex;
+
+    background-color: rgb(35, 160, 255);
+    color: white;
+
+    padding: 24px;
+    gap: 3em;
+    border: 2px solid rgb(8, 136, 235);
+    border-radius: 10px;
+}
+
+.page-4 .text-content {
+    
+    margin: 1em;
+}
+
+.page-4 a {
+    align-self: center;
+    margin-right: 2em;
+    padding: 10px;
+    background-color: rgb(8, 136, 235);
+    border: 2px solid white;
+
+    border-radius: 4px;
+}
+
+.page-4 button {
+    background-color: rgb(8, 136, 235);
+    color: white;
+    border: 0px;
+}

@@ -1,0 +1,199 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+// Added
+using System.Configuration;
+using System.Data.OleDb;
+
+namespace LT4
+{
+    public partial class Default : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                LoadAccess();
+            }
+
+        }
+
+        private bool CheckIfNameExists(string name)
+        {
+            string connString = ConfigurationManager.ConnectionStrings["MyAccessConn"].ConnectionString;
+
+            try
+            {
+                using (OleDbConnection conn = new OleDbConnection(connString))
+                {
+                    string query = "SELECT COUNT(*) FROM Users WHERE UserName = ?";
+
+                    OleDbCommand cmd = new OleDbCommand(query, conn);
+
+                    cmd.Parameters.AddWithValue("?", name);
+
+                    conn.Open();
+
+                    int match = Convert.ToInt32(cmd.ExecuteScalar());
+
+                    return (match > 0);
+                }
+            } 
+
+            catch (Exception ex) 
+            {
+                lblResult.ForeColor = System.Drawing.Color.Red;
+                lblResult.Text = ex.Message;
+                return false;
+            }
+
+        }
+
+        private void ClearFields()
+        {
+            txtName.Text = "";
+            txtAge.Text = "";
+            txtEmail.Text = "";
+        }
+
+        protected void btnSubmit_Click(object sender, EventArgs e)
+        {
+            // Input Fields
+            string name = txtName.Text;
+            string age = txtAge.Text;
+            string email = txtEmail.Text;
+
+            // Gender Radio Button
+            string gender = (rbFemale.Checked ? "F" : "M");
+
+
+            // Check if there's no empty fields
+            List<String> fields = new List<String>() { name, age, email };
+
+            foreach (string field in fields)
+            {
+                if (String.IsNullOrEmpty(field))
+                {
+                    lblResult.ForeColor = System.Drawing.Color.Red;
+                    lblResult.Text = "Please ensure all fields are filled up";
+                    return;
+                }
+            }
+
+            // Existence of User must not duplicated
+            if (CheckIfNameExists(name) == true)
+            {
+                lblResult.ForeColor = System.Drawing.Color.Red;
+                lblResult.Text = "User already exists!";
+                return;
+            }
+
+            // Integer inputs
+            try
+            {
+                int numericAge = int.Parse(age);
+            }
+
+            catch (Exception ex)
+            {
+                lblResult.Text = "Error: " + ex.Message;
+                return;
+            }
+
+
+            // Database Connection
+            try
+            {
+                string connString = ConfigurationManager.ConnectionStrings["MyAccessConn"].ConnectionString;
+
+                using (OleDbConnection conn = new OleDbConnection(connString))
+                {
+                    string query = "INSERT INTO Users ( UserName, Age, Email, Gender) VALUES (?, ?, ?, ?)";
+                    OleDbCommand cmd = new OleDbCommand(query, conn);
+
+                    cmd.Parameters.AddWithValue("?", name);
+                    cmd.Parameters.AddWithValue("?", age);
+                    cmd.Parameters.AddWithValue("?", email);
+                    cmd.Parameters.AddWithValue("?", gender);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                lblResult.ForeColor = System.Drawing.Color.Green;
+                lblResult.Text = "Added Successfully";
+                ClearFields();
+                LoadAccess();
+
+            }
+
+            catch (Exception ex)
+            {
+                lblResult.ForeColor = System.Drawing.Color.Red;
+                lblResult.Text = ex.Message;
+                return;
+            }
+
+
+        }
+
+        private void LoadAccess()
+        {
+            string connString = ConfigurationManager.ConnectionStrings["MyAccessConn"].ConnectionString;
+
+            try
+            {
+                using (OleDbConnection conn = new OleDbConnection(connString))
+                {
+                    string query = "SELECT * from Users";
+
+                    OleDbCommand cmd = new OleDbCommand(query, conn);
+
+                    conn.Open();
+                    gridUsers.DataSource = cmd.ExecuteReader();
+                    gridUsers.DataBind();
+                }
+            }
+
+            catch (Exception ex)
+            {
+                lblResult.ForeColor = System.Drawing.Color.Red;
+                lblResult.Text = "Error: " + ex.Message;
+            }
+
+        }
+
+        protected void btnDelete_Click(object sender, EventArgs e)
+        {
+            string connString = ConfigurationManager.ConnectionStrings["MyAccessConn"].ConnectionString;
+
+            try
+            {
+                using (OleDbConnection conn = new OleDbConnection(connString))
+                {
+                    string query = "DELETE FROM Users WHERE ID = (SELECT MAX(ID) FROM Users)";
+                    OleDbCommand cmd = new OleDbCommand(query, conn);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                lblResult.ForeColor = System.Drawing.Color.Green;
+                lblResult.Text = "Delete Success";
+                LoadAccess();
+            }
+
+            catch (Exception ex)
+            {
+                lblResult.ForeColor = System.Drawing.Color.Red;
+                lblResult.Text = ex.Message;
+                return;
+            }
+
+        }
+    }
+}

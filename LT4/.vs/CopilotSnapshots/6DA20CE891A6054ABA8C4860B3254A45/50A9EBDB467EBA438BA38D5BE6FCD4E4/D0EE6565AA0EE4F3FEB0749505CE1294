@@ -1,0 +1,149 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: azure;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    background-color: beige;
+    display: flex;
+    justify-content: space-between;
+    
+    padding: 0 1em;
+    border: 1px solid black;
+}
+
+header h2 {
+    border-radius: 2em;
+    padding: 0 2em;
+    background-color: sandybrown;
+}
+
+.links {
+
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.links a {
+    border-radius: 2em;
+    padding: 0 2em;
+    background-color: sandybrown;
+
+    text-decoration: none;
+}
+
+#mainFormBody {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin: 3em;
+    gap: 2em;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5em;
+    width: 100%;
+
+    padding: 1.5em;
+    background-color: beige;
+    border: 2px solid black;
+    border-radius: 1em;
+}
+
+.inputRow {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
+#controlContainers {
+    display: flex;
+    flex-direction: column;
+
+    width: 50%;
+    gap: 1em;
+}
+
+.result {
+    text-align: center;
+}
+
+.submitBtn {
+    background-color: green;
+    color: white;
+    border-radius: 1em;
+}
+
+
+.deleteBtn {
+    background-color: red;
+    color: white;
+    border-radius: 1em;
+}
+
+.bigTextbox {
+    height: 3em;
+}
+
+/* TABLE */
+.grid {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grid th, .grid td{
+    background-color: whitesmoke;
+    width: 10em;
+    text-align: center;
+}
+
+.grid th {
+    background-color: beige;
+    padding: .3em;
+}
+
+/* Header Controls */
+
+.headerControls {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+}
+
+.toggle {
+    flex: 1;
+    padding: 0.8em 1.5em;
+    border: 2px solid #333;
+    border-radius: 0.5em;
+    background-color: gray;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle.active {
+    background-color: sandybrown;
+    font-weight: bold;
+    color: black;
+}
+
+.toggle:hover {
+    color: black;
+    background-color: beige;
+}
+
+
+/* Modal */

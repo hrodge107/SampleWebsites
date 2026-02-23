@@ -1,0 +1,205 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: azure;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    background-color: beige;
+    display: flex;
+    justify-content: space-between;
+    
+    padding: 0 1em;
+    border: 1px solid black;
+}
+
+header h2 {
+    border-radius: 2em;
+    padding: 0 2em;
+    background-color: sandybrown;
+}
+
+.links {
+
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.links a {
+    border-radius: 2em;
+    padding: 0 2em;
+    background-color: sandybrown;
+
+    text-decoration: none;
+}
+
+#mainFormBody {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin: 3em;
+    gap: 2em;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5em;
+    width: 100%;
+
+    padding: 1.5em;
+    background-color: beige;
+    border: 2px solid black;
+    border-radius: 1em;
+}
+
+.inputRow {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
+#controlContainers {
+    display: flex;
+    flex-direction: column;
+
+    width: 50%;
+    gap: 1em;
+}
+
+.result {
+    text-align: center;
+}
+
+.submitBtn {
+    background-color: green;
+    color: white;
+    border-radius: 1em;
+}
+
+
+.deleteBtn {
+    background-color: red;
+    color: white;
+    border-radius: 1em;
+}
+
+.bigTextbox {
+    height: 3em;
+}
+
+/* TABLE */
+.grid {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grid th, .grid td{
+    background-color: whitesmoke;
+    width: 10em;
+    text-align: center;
+}
+
+.grid th {
+    background-color: beige;
+    padding: .3em;
+}
+
+/* Header Controls */
+
+.headerControls {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+}
+
+.toggle {
+    flex: 1;
+    padding: 0.8em 1.5em;
+    border: 2px solid #333;
+    border-radius: 0.5em;
+    background-color: gray;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle.active {
+    background-color: sandybrown;
+    font-weight: bold;
+    color: black;
+}
+
+.toggle:hover {
+    color: black;
+    background-color: beige;
+}
+
+
+/* Modal */
+.modalOverlay {
+  display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modalBox {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #ccc;
+    width: 400px;
+    z-index: 1001;
+}
+
+.modalBox h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.modalBox p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.modalButtons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.modalButtons button {
+    padding: 8px 20px;
+    border: none;
+cursor: pointer;
+}
+
+.btnConfirm {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btnCancel {
+    background-color: #f44336;
+    color: white;
+}
