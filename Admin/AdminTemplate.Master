@@ -1,0 +1,48 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminTemplate.master.cs" Inherits="MK_Website.AdminTemplate" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+    <div id="templateMain">
+
+        <div id="verticalBox">
+            <header>
+                <div style="display: flex; flex-direction: column">
+                    <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Admin/images/logo.jpg" CssClass="logo"/>
+                </div>
+
+                <div class="navBar">
+                    <asp:HyperLink ID="hlDashboard" NavigateUrl="~/Admin/Login.aspx" Text="Dashboard" runat="server" CssClass="link"></asp:HyperLink>
+                    <asp:HyperLink ID="hlPending" NavigateUrl="~/Admin/Login.aspx" Text="Pending" runat="server" CssClass="link"></asp:HyperLink>
+                    <asp:HyperLink ID="hlAppointments" NavigateUrl="~/Admin/Login.aspx" Text="Appointments" runat="server" CssClass="link"></asp:HyperLink>
+                    <asp:HyperLink ID="hlSchedule" NavigateUrl="~/Admin/Login.aspx" Text="Schedule" runat="server" CssClass="link"></asp:HyperLink>
+                    <asp:HyperLink ID="hlLogout" NavigateUrl="~/Admin/Login.aspx" Text="Logout" runat="server" CssClass="link"></asp:HyperLink>
+                </div>
+
+                <p></p>
+
+                <!-- <p><%= DateTime.Now %></p> -->
+            </header>
+
+            <form id="form1" runat="server">
+                <div>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </form>
+        </div>
+
+        <!-- END OF MAIN -->
+    </div>
+</body>
+</html>
